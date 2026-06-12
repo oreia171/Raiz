@@ -1,0 +1,19 @@
+services:
+  app:
+    image: ghcr.io/marcos-frs/madereiraraiz:latest
+    container_name: madereiraraiz-app
+    restart: unless-stopped
+    environment:
+      PORT: 8000
+      SITE_URL: https://madereiraiz.mfatendimento.online
+      PANEL_USER: admin
+      PANEL_PASSWORD: TROQUE_POR_UMA_SENHA_FORTE
+      PANEL_ROLE: Administrador
+      DATABASE_URL: postgresql://madereiraraiz:SENHA_DO_BANCO@madereiraraiz-db:5432/madereiraraiz
+      SESSION_TTL_SECONDS: 43200
+      HSTS_MAX_AGE: 86400
+    volumes:
+      - madereiraraiz_data:/app/data
+
+volumes:
+  madereiraraiz_data:

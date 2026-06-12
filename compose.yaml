@@ -1,0 +1,20 @@
+services:
+  app:
+    image: ghcr.io/marcos-frs/madereiraraiz:latest
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: 8000
+      SITE_URL: ${SITE_URL:-https://seudominio.com.br}
+      PANEL_USER: ${PANEL_USER:-admin}
+      PANEL_PASSWORD: ${PANEL_PASSWORD:-mudar-agora-123}
+      PANEL_ROLE: ${PANEL_ROLE:-Administrador}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://madereiraraiz:troque-essa-senha@madereiraraiz-db:5432/madereiraraiz}
+      SESSION_TTL_SECONDS: ${SESSION_TTL_SECONDS:-43200}
+      HSTS_MAX_AGE: ${HSTS_MAX_AGE:-86400}
+    volumes:
+      - raiz_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  raiz_data:
