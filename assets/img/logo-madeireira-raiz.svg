@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">Madeireira Raiz</title>
+  <desc id="desc">Logo branca fixa da Madeireira Raiz com o I em forma de tronco e raizes.</desc>
+
+  <g fill="#fff">
+    <g font-family="Arial, sans-serif" font-size="29" font-weight="400">
+      <text x="82" y="61">M</text>
+      <text x="132" y="61">A</text>
+      <text x="181" y="61">D</text>
+      <text x="232" y="61">E</text>
+      <text x="281" y="61">I</text>
+      <text x="319" y="61">R</text>
+      <text x="370" y="61">E</text>
+      <text x="419" y="61">I</text>
+      <text x="457" y="61">R</text>
+      <text x="508" y="61">A</text>
+    </g>
+
+    <path fill-rule="evenodd" d="M75 101h70c39 0 62 20 62 53 0 25-13 43-37 51l45 58h-39l-40-53h-28v53H75V101Zm33 29v53h35c20 0 31-9 31-27 0-17-11-26-31-26h-35Z"/>
+    <path fill-rule="evenodd" d="M285 101h39l72 162h-37l-14-34h-82l-14 34h-36l72-162Zm-10 99h58l-29-69-29 69Z"/>
+    <path d="M405 101h34v150h-34V101Z"/>
+    <path d="M466 101h121v27l-77 106h82v29H462v-27l77-106h-73v-29Z"/>
+  </g>
+
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M422 247c-18 7-38 9-63 6" stroke-width="3.2"/>
+    <path d="M422 247c18 7 39 9 66 6" stroke-width="3.2"/>
+    <path d="M418 254c-30 1-58 8-85 22" stroke-width="2.65"/>
+    <path d="M426 254c30 1 59 8 88 22" stroke-width="2.65"/>
+    <path d="M408 261c-25 3-49 10-72 23" stroke-width="2.15"/>
+    <path d="M436 261c25 3 50 10 75 23" stroke-width="2.15"/>
+    <path d="M396 269c-24 6-46 17-67 32" stroke-width="1.85"/>
+    <path d="M448 269c24 6 47 17 68 32" stroke-width="1.85"/>
+    <path d="M417 260c-16 13-25 29-28 48" stroke-width="2.15"/>
+    <path d="M427 260c16 13 25 29 28 48" stroke-width="2.15"/>
+    <path d="M422 266c-8 14-12 29-12 45" stroke-width="1.65"/>
+    <path d="M423 266c8 14 12 29 12 45" stroke-width="1.65"/>
+    <path d="M422 274c-2 11-1 23 1 36" stroke-width="1.25"/>
+    <path d="M392 282c-16 4-32 11-47 22" stroke-width="1.25"/>
+    <path d="M452 282c16 4 32 11 48 22" stroke-width="1.25"/>
+    <path d="M407 283c-11 7-21 16-30 27" stroke-width="1.1"/>
+    <path d="M437 283c11 7 21 16 30 27" stroke-width="1.1"/>
+  </g>
+</svg>

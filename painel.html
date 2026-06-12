@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#11100e">
+  <title>Painel | Madeireira Raiz</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body class="panel-page">
+  <main class="panel-shell">
+    <section class="panel-login" data-login-view>
+      <img src="/assets/img/logo-madeireira-raiz.svg" alt="Madeireira Raiz" class="panel-logo" width="150" height="75">
+      <p class="eyebrow">Painel de acesso</p>
+      <h1>Entrar no painel</h1>
+      <form class="panel-form" data-login-form>
+        <label>
+          Codigo do painel
+          <input type="text" name="sellerCode" autocomplete="username" required>
+        </label>
+        <label>
+          Senha
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="button primary" type="submit">Acessar painel</button>
+        <p class="panel-error" data-login-error role="alert"></p>
+      </form>
+      <p class="panel-back-note">O acesso e validado no servidor e as alteracoes ficam salvas no volume da aplicacao. Se voce nao definir variaveis no deploy, o usuario padrao nasce como <strong>admin</strong>.</p>
+      <a class="panel-back" href="/">Voltar para o site</a>
+    </section>
+
+    <section class="panel-dashboard" data-dashboard hidden>
+      <header class="panel-topbar">
+        <div>
+          <p class="eyebrow">Painel</p>
+          <h1>Estoque, catalogo e site</h1>
+          <p class="panel-user" data-panel-user></p>
+        </div>
+        <div class="panel-topbar-actions">
+          <a class="button secondary" href="/" target="_blank" rel="noopener">Ver site</a>
+          <button class="button secondary" type="button" data-logout>Sair</button>
+        </div>
+      </header>
+
+      <div class="panel-summary" aria-label="Resumo do catalogo">
+        <div><strong data-total-items>0</strong><span>itens no catalogo</span></div>
+        <div><strong data-visible-items>0</strong><span>visiveis no site</span></div>
+        <div><strong data-hidden-items>0</strong><span>ocultos</span></div>
+      </div>
+
+      <div class="panel-section-tabs" role="tablist" aria-label="Areas do painel">
+        <button class="is-active" type="button" data-section-button="catalogo">Catalogo e estoque</button>
+        <button type="button" data-section-button="configuracoes">Configuracoes do site</button>
+        <button type="button" data-section-button="financeiro">Financeiro</button>
+      </div>
+
+      <div class="panel-grid panel-section is-active" data-section-panel="catalogo">
+        <aside class="panel-list">
+          <div class="panel-list-header">
+            <h2>Itens</h2>
+            <button class="button secondary" type="button" data-new-item>Novo item</button>
+          </div>
+          <label class="panel-search">
+            Buscar item
+            <input type="search" data-search placeholder="Digite nome, categoria ou estoque">
+          </label>
+          <div class="panel-items" data-item-list></div>
+          <div class="panel-tools">
+            <button class="button secondary" type="button" data-move-up>Subir item</button>
+            <button class="button secondary" type="button" data-move-down>Descer item</button>
+            <button class="button secondary" type="button" data-reset>Restaurar padrao</button>
+            <button class="button secondary" type="button" data-export>Exportar JSON</button>
+          </div>
+        </aside>
+
+        <form class="panel-editor" data-editor-form>
+          <input type="hidden" name="id">
+          <input type="hidden" name="image">
+          <div class="panel-card-heading">
+            <div>
+              <p class="eyebrow">Editar item</p>
+              <h2 data-editor-title>Catalogo</h2>
+            </div>
+            <label class="panel-toggle">
+              <input type="checkbox" name="visible">
+              Visivel no site
+            </label>
+            <label class="panel-toggle">
+              <input type="checkbox" name="featured">
+              Destaque
+            </label>
+          </div>
+
+          <div class="panel-tabs" role="tablist" aria-label="Edicao do item">
+            <button class="is-active" type="button" data-tab-button="produto">Produto</button>
+            <button type="button" data-tab-button="imagem">Imagem</button>
+            <button type="button" data-tab-button="detalhes">Detalhes</button>
+            <button type="button" data-tab-button="previa">Previa</button>
+          </div>
+
+          <div class="panel-editor-layout">
+            <div class="panel-fields">
+              <fieldset class="panel-tab-panel is-active" data-tab-panel="produto">
+                <legend>Produto</legend>
+                <label>
+                  Nome do produto
+                  <input type="text" name="title" required>
+                </label>
+                <label>
+                  Categoria
+                  <input type="text" name="tag" required>
+                </label>
+                <label>
+                  Grupo do catalogo
+                  <input type="text" name="group" placeholder="Mesa, Armario, Aparador, Janela...">
+                </label>
+                <label>
+                  Estoque
+                  <input type="text" name="stock" placeholder="Ex: 3 unidades, sob encomenda, consultar estoque">
+                </label>
+                <label>
+                  Descricao
+                  <textarea name="description" rows="4" required></textarea>
+                </label>
+              </fieldset>
+
+              <fieldset class="panel-tab-panel" data-tab-panel="imagem">
+                <legend>Imagem</legend>
+                <label>
+                  Imagem do computador
+                  <input type="file" name="imageFile" accept="image/*">
+                  <small>Use foto leve, de preferencia ate 1,4 MB. A imagem sera salva no servidor.</small>
+                </label>
+                <label>
+                  Foto padrao caso nao envie imagem
+                  <select name="photoClass">
+                    <option value="photo-center-table">Mesa cedro</option>
+                    <option value="photo-window">Janela</option>
+                    <option value="photo-dining-table">Mesa macica</option>
+                    <option value="photo-console">Aparador</option>
+                    <option value="photo-drawer">Gaveteiro</option>
+                    <option value="photo-slat-table">Mesa ripada</option>
+                    <option value="photo-square-table">Mesa quadrada</option>
+                    <option value="photo-minimal-table">Mesa minimalista</option>
+                    <option value="photo-light-rack">Rack claro</option>
+                    <option value="photo-large-table">Mesa grande</option>
+                    <option value="photo-round-log">Mesa canto redonda</option>
+                    <option value="photo-rustic-rack">Rack rustico</option>
+                    <option value="photo-round-table">Mesa redonda</option>
+                    <option value="photo-round-board">Tabua redonda</option>
+                    <option value="photo-rect-board">Tabua retangular</option>
+                    <option value="photo-live-edge-bench">Aparador banco</option>
+                  </select>
+                </label>
+              </fieldset>
+
+              <fieldset class="panel-tab-panel" data-tab-panel="detalhes">
+                <legend>Detalhes do card</legend>
+                <div class="panel-detail-grid">
+                  <label>
+                    Detalhe 1 - titulo
+                    <input type="text" name="detailLabel1">
+                  </label>
+                  <label>
+                    Detalhe 1 - texto
+                    <input type="text" name="detailValue1">
+                  </label>
+                  <label>
+                    Detalhe 2 - titulo
+                    <input type="text" name="detailLabel2">
+                  </label>
+                  <label>
+                    Detalhe 2 - texto
+                    <input type="text" name="detailValue2">
+                  </label>
+                </div>
+              </fieldset>
+            </div>
+
+            <aside class="panel-preview-wrap panel-tab-panel" data-tab-panel="previa">
+              <div class="panel-preview-title">
+                <span>Previa no site</span>
+                <small data-save-status></small>
+              </div>
+              <div class="panel-preview" data-preview></div>
+            </aside>
+          </div>
+
+          <div class="panel-editor-actions">
+            <button class="button primary" type="submit">Salvar alteracoes</button>
+            <button class="button secondary" type="button" data-delete>Excluir item</button>
+          </div>
+        </form>
+      </div>
+
+      <form class="panel-settings panel-section" data-settings-form data-section-panel="configuracoes">
+        <div class="panel-card-heading">
+          <div>
+            <p class="eyebrow">Pagina inicial</p>
+            <h2>Configuracoes do site</h2>
+          </div>
+          <button class="button secondary" type="button" data-reset-settings>Restaurar textos</button>
+        </div>
+        <div class="panel-fields">
+          <fieldset class="is-active">
+            <legend>SEO</legend>
+            <label>
+              Titulo SEO
+              <input type="text" name="seoTitle" required>
+            </label>
+            <label>
+              Metadescricao
+              <textarea name="seoDescription" rows="3" required></textarea>
+            </label>
+          </fieldset>
+          <fieldset class="is-active">
+            <legend>Topo do site</legend>
+            <label>
+              Titulo principal
+              <input type="text" name="heroTitle" required>
+            </label>
+            <label>
+              Texto abaixo do titulo
+              <textarea name="heroCopy" rows="3" required></textarea>
+            </label>
+          </fieldset>
+          <fieldset class="is-active">
+            <legend>Contato</legend>
+            <label>
+              Titulo da secao de contato
+              <input type="text" name="contactTitle" required>
+            </label>
+            <label>
+              Frase da empresa
+              <input type="text" name="contactSlogan" required>
+            </label>
+            <label>
+              Endereco
+              <textarea name="address" rows="3" required></textarea>
+            </label>
+            <label>
+              Horario de atendimento
+              <textarea name="businessHours" rows="3" required></textarea>
+            </label>
+            <label>
+              Cidade
+              <input type="text" name="city" required>
+            </label>
+            <label>
+              Estado
+              <input type="text" name="state" required>
+            </label>
+          </fieldset>
+          <fieldset class="is-active">
+            <legend>Links</legend>
+            <label>
+              WhatsApp com DDI
+              <input type="text" name="whatsapp" required>
+            </label>
+            <label>
+              Instagram
+              <input type="url" name="instagram" required>
+            </label>
+          </fieldset>
+          <fieldset class="is-active">
+            <legend>Catalogo na home</legend>
+            <label>
+              Modo de exibicao
+              <select name="catalogHomeMode">
+                <option value="teaser">Mostrar alguns itens e botao ver mais</option>
+                <option value="pagination">Paginacao na home</option>
+                <option value="all">Mostrar tudo na home</option>
+              </select>
+            </label>
+            <label>
+              Quantidade na home
+              <input type="range" name="catalogHomeCount" min="1" max="24" step="1">
+            </label>
+            <label>
+              Itens por pagina
+              <input type="range" name="catalogPerPage" min="3" max="24" step="1">
+            </label>
+            <label>
+              Colunas no desktop
+              <select name="catalogColumnsDesktop">
+                <option value="1">1 coluna</option>
+                <option value="2">2 colunas</option>
+                <option value="3">3 colunas</option>
+              </select>
+            </label>
+            <label>
+              Escala visual dos cards
+              <input type="range" name="catalogCardScale" min="80" max="130" step="5">
+            </label>
+          </fieldset>
+          <fieldset class="is-active">
+            <legend>Pagina exclusiva do catalogo</legend>
+            <label>
+              Modo da pagina
+              <select name="catalogPageMode">
+                <option value="grouped">Agrupar por subopcoes</option>
+                <option value="all">Mostrar tudo sem filtros</option>
+              </select>
+            </label>
+          </fieldset>
+          <fieldset class="is-active">
+            <legend>Layout ao vivo</legend>
+            <div class="layout-order" data-section-order-list></div>
+            <div class="layout-preview-board">
+              <div class="layout-preview-title">
+                <span>Previa viva da home</span>
+                <a class="button secondary" href="/" target="_blank" rel="noopener">Abrir site real</a>
+              </div>
+              <div class="layout-preview" data-layout-preview></div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="panel-editor-actions">
+          <button class="button primary" type="submit">Salvar configuracoes</button>
+          <small data-settings-status></small>
+        </div>
+      </form>
+
+      <section class="panel-finance panel-section" data-section-panel="financeiro">
+        <div class="panel-card-heading">
+          <div>
+            <p class="eyebrow">Financeiro</p>
+            <h2>Vendas, pagamentos e notas</h2>
+          </div>
+          <button class="button secondary" type="button" data-new-sale>Nova venda</button>
+        </div>
+
+        <div class="finance-summary" aria-label="Resumo financeiro">
+          <div><strong data-finance-total>R$ 0,00</strong><span>Total vendido</span></div>
+          <div><strong data-finance-paid>R$ 0,00</strong><span>Pago</span></div>
+          <div><strong data-finance-pending>R$ 0,00</strong><span>Pendente</span></div>
+        </div>
+
+        <div class="finance-layout">
+          <aside class="finance-sales">
+            <label class="panel-search">
+              Buscar venda
+              <input type="search" data-sale-search placeholder="Cliente, produto, status ou nota">
+            </label>
+            <div class="finance-sale-list" data-sale-list></div>
+          </aside>
+
+          <form class="finance-editor" data-sale-form>
+            <input type="hidden" name="id">
+            <div class="panel-tabs" role="tablist" aria-label="Edicao financeira">
+              <button class="is-active" type="button" data-finance-tab-button="venda">Venda</button>
+              <button type="button" data-finance-tab-button="cliente">Cliente</button>
+              <button type="button" data-finance-tab-button="nota">Nota fiscal</button>
+              <button type="button" data-finance-tab-button="recibo">Recibo</button>
+            </div>
+
+            <fieldset class="panel-tab-panel is-active" data-finance-tab-panel="venda">
+              <legend>Dados da venda</legend>
+              <label>
+                Produto/servico
+                <input type="text" name="product" required>
+              </label>
+              <label>
+                Valor
+                <input type="number" name="amount" min="0" step="0.01" required>
+              </label>
+              <label>
+                Desconto
+                <input type="number" name="discount" min="0" step="0.01">
+              </label>
+              <label>
+                Forma de pagamento
+                <select name="paymentMethod">
+                  <option>Pix</option>
+                  <option>Dinheiro</option>
+                  <option>Cartao de credito</option>
+                  <option>Cartao de debito</option>
+                  <option>Boleto</option>
+                  <option>Transferencia</option>
+                </select>
+              </label>
+              <label>
+                Status do pagamento
+                <select name="paymentStatus">
+                  <option>Pendente</option>
+                  <option>Pago</option>
+                  <option>Parcial</option>
+                  <option>Cancelado</option>
+                </select>
+              </label>
+              <label>
+                Data
+                <input type="date" name="date">
+              </label>
+            </fieldset>
+
+            <fieldset class="panel-tab-panel" data-finance-tab-panel="cliente">
+              <legend>Cliente</legend>
+              <label>
+                Nome do cliente
+                <input type="text" name="customer" required>
+              </label>
+              <label>
+                CPF/CNPJ
+                <input type="text" name="document">
+              </label>
+              <label>
+                Telefone
+                <input type="text" name="phone">
+              </label>
+              <label>
+                Endereco
+                <textarea name="customerAddress" rows="3"></textarea>
+              </label>
+            </fieldset>
+
+            <fieldset class="panel-tab-panel" data-finance-tab-panel="nota">
+              <legend>Nota fiscal</legend>
+              <label>
+                Status da nota
+                <select name="invoiceStatus">
+                  <option>Nao solicitada</option>
+                  <option>Pendente</option>
+                  <option>Solicitada</option>
+                  <option>Emitida</option>
+                  <option>Cancelada</option>
+                </select>
+              </label>
+              <label>
+                Numero da nota
+                <input type="text" name="invoiceNumber">
+              </label>
+              <label>
+                Observacoes
+                <textarea name="notes" rows="4"></textarea>
+              </label>
+              <button class="button secondary" type="button" data-export-sale>Exportar dados da nota</button>
+            </fieldset>
+
+            <fieldset class="panel-tab-panel" data-finance-tab-panel="recibo">
+              <legend>Recibo simples</legend>
+              <div class="receipt-preview" data-receipt-preview></div>
+              <button class="button secondary" type="button" data-print-receipt>Imprimir recibo</button>
+            </fieldset>
+
+            <div class="panel-editor-actions">
+              <button class="button primary" type="submit">Salvar venda</button>
+              <button class="button secondary" type="button" data-delete-sale>Excluir venda</button>
+              <small data-finance-status></small>
+            </div>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script id="site-data" type="application/json">{{SITE_DATA_JSON}}</script>
+  <script src="/assets/js/painel.js" defer></script>
+</body>
+</html>
